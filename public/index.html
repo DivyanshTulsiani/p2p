@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DropSync - P2P File Transfer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="logo">Drop<span>Sync</span></h1>
+            <p class="subtitle">Secure, fast, peer-to-peer file transfer</p>
+        </header>
+
+        <main>
+            <!-- Room Management Section -->
+            <section id="room-section" class="card fade-in">
+                <h2>Join or Create Room</h2>
+                <div class="input-group">
+                    <input type="text" id="room-input" placeholder="Enter Room ID" autocomplete="off" />
+                    <button id="join-btn" class="primary-btn">Join / Create</button>
+                </div>
+                <!-- Dynamic status indicator -->
+                <div class="status-indicator">
+                    <div id="status-dot" class="dot disconnected"></div>
+                    <span id="status-text">Not Connected</span>
+                </div>
+            </section>
+
+            <!-- File Transfer Section (Hidden by default) -->
+            <section id="transfer-section" class="card hidden">
+                <div class="peer-status">
+                    <div class="dot connected"></div>
+                    <span>Peer Connected</span>
+                </div>
+
+                <div class="file-area" id="drop-zone">
+                    <input type="file" id="file-input" class="hidden-input" />
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>Select or drop a file</h3>
+                    <p id="file-details">Max limit: Your browser's memory</p>
+                    <button id="select-file-btn" class="secondary-btn">Browse Files</button>
+                </div>
+
+                <button id="send-btn" class="primary-btn" disabled>Send File</button>
+
+                <!-- Progress Area -->
+                <div id="progress-container" class="hidden">
+                    <div class="progress-details">
+                        <span id="progress-title">Transferring...</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Received Files Area -->
+                <div id="received-area" class="hidden">
+                    <h3>Received Files</h3>
+                    <ul id="download-list"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
